@@ -71,6 +71,8 @@ export const getProductCategories = cache(async () => {
     const { data, error } = await supabase
       .from('product_categories')
       .select('*')
+      // Drafts (saved with the dashboard's Draft switch on) never reach the website
+      .eq('is_draft', false)
       .order('display_order', { ascending: true })
       .order('created_at', { ascending: true });
     if (error) throw error;

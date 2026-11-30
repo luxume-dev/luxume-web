@@ -29,7 +29,7 @@ const STATIC_ROUTES = [
  */
 async function getDynamicEntries() {
   const [brands, blogs, careers] = await Promise.allSettled([
-    supabase.from('brands').select('slug, created_at'),
+    supabase.from('brands').select('slug, created_at').eq('is_draft', false),
     supabase.from('blogs').select('slug, created_at').eq('status', 'published'),
     supabase.from('careers').select('id, created_at').eq('is_active', true),
   ]);
@@ -65,10 +65,18 @@ async function getDynamicEntries() {
   ];
 }
 
+/** Company pages (/privacy-policy, /terms-conditions) saved as drafts in the dashboard are 404s */
+async function getDraftCompanyPaths() {
+  const { data, error } = await supabase.from('company_page').select('slug').eq('is_draft', true);
+  if (error) return new Set();
+  return new Set((data ?? []).map((row) => `/${row.slug}`));
+}
+
 export default async function sitemap() {
   const now = new Date();
+  const draftPaths = await getDraftCompanyPaths();
 
-  const staticEntries = STATIC_ROUTES.map(({ path, changeFrequency, priority }) => ({
+  const staticEntries = STATIC_ROUTES.filter(({ path }) => !draftPaths.has(path)).map(({ path, changeFrequency, priority }) => ({
     url: `${SITE_URL}${path}`,
     lastModified: now,
     changeFrequency,

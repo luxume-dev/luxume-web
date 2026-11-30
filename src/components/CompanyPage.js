@@ -1,3 +1,4 @@
+import { notFound } from 'next/navigation';
 import CompanyPageContent from '@/components/CompanyPageContent';
 import FaqSection from '@/components/FaqSection';
 import BottomContent from '@/components/BottomContent';
@@ -9,11 +10,13 @@ import { buildAltMap, buildSeoMetadata, faqPageSchema, jsonLd, visibleFaqs } fro
  * Company pages (Privacy Policy, Terms & Conditions) are managed from the
  * dashboard: company_page (slug) -> page_seo. There is no built-in text: with
  * no content saved the page shows only its title. The fallback title and
- * metadata passed in are used until they are saved there.
+ * metadata passed in are used until they are saved there. A page saved as a
+ * draft is a 404.
  */
 
 export async function companyPageMetadata(slug, { title, description }) {
-  const { data } = await getCompanyPage(slug);
+  const { data, draft } = await getCompanyPage(slug);
+  if (draft) return {};
   const path = `/${slug}`;
   return {
     title: data?.title?.trim() || title,
@@ -25,7 +28,8 @@ export async function companyPageMetadata(slug, { title, description }) {
 
 export default async function CompanyPage({ slug, fallbackTitle }) {
   // Never throws: a failure renders the page with just its title
-  const { data } = await getCompanyPage(slug);
+  const { data, draft } = await getCompanyPage(slug);
+  if (draft) notFound();
   const seo = data?.page_seo ?? null;
 
   const faqs = visibleFaqs(seo);

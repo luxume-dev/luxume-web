@@ -34,6 +34,8 @@ export const productsQuery = () => ({
     const { data, error } = await supabase
       .from('brands')
       .select('id, title, slug, description, cover_image_url, features, display_order')
+      // Drafts (saved with the dashboard's Draft switch on) never reach the website
+      .eq('is_draft', false)
       .order('display_order', { ascending: true })
       .order('created_at', { ascending: false });
     if (error) throw new Error(error.message);
@@ -48,6 +50,7 @@ export const productQuery = (slug) => ({
       .from('brands')
       .select('*')
       .eq('slug', slug)
+      .eq('is_draft', false)
       .limit(1)
       .single();
     if (brandError) throw new Error(brandError.message);
@@ -59,7 +62,8 @@ export const productQuery = (slug) => ({
       const { data: pData, error: pError } = await supabase
         .from('profiles')
         .select('*')
-        .in('id', profileIds);
+        .in('id', profileIds)
+        .eq('is_draft', false);
       if (!pError) {
         profiles = profileIds.map((id) => pData.find((r) => r.id === id)).filter(Boolean);
       }

@@ -147,6 +147,7 @@ export async function getBrandSeo(slug) {
             .from('brands')
             .select(`page_seo:page_seo!brands_product_id_fkey(${PAGE_SEO_SELECT})`)
             .eq('slug', slug)
+            .eq('is_draft', false)
             .limit(1)
             .maybeSingle();
 
@@ -170,6 +171,7 @@ export async function getProfileSeo(profileId) {
             .from('profiles')
             .select(`page_seo:page_seo!profiles_page_seo_id_fkey(${PAGE_SEO_SELECT})`)
             .eq('id', profileId)
+            .eq('is_draft', false)
             .limit(1)
             .maybeSingle();
 
@@ -190,6 +192,7 @@ export async function getLocationSeo(slug) {
             .from('locations')
             .select(`page_seo:page_seo!locations_page_seo_id_fkey(${PAGE_SEO_SELECT})`)
             .eq('slug', slug)
+            .eq('is_draft', false)
             .limit(1)
             .maybeSingle();
 
@@ -230,6 +233,7 @@ export async function getProductCategorySeo(slug) {
             .from('product_categories')
             .select(`page_seo:page_seo!product_categories_page_seo_id_fkey(${PAGE_SEO_SELECT})`)
             .eq('slug', slug)
+            .eq('is_draft', false)
             .limit(1)
             .maybeSingle();
 

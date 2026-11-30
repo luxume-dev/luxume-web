@@ -17,7 +17,9 @@ async function isMissing(query) {
 }
 
 export const brandMissing = (slug) =>
-  !slug ? Promise.resolve(true) : isMissing(supabase.from('brands').select('slug').eq('slug', slug));
+  !slug
+    ? Promise.resolve(true)
+    : isMissing(supabase.from('brands').select('slug').eq('slug', slug).eq('is_draft', false));
 
 export const postMissing = (slug) =>
   !slug

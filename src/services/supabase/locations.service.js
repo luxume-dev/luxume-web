@@ -86,6 +86,8 @@ export const getLocations = cache(async () => {
       supabase
         .from('locations')
         .select(select)
+        // Drafts (saved with the dashboard's Draft switch on) never reach the website
+        .eq('is_draft', false)
         .order('display_order', { ascending: true })
         .order('created_at', { ascending: true });
 

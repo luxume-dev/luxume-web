@@ -14,15 +14,19 @@ import { PAGE_SEO_SELECT, sortPageSeo } from './pageSeo.service';
  *
  * Wrapped in cache() so generateMetadata and the page share one request.
  *
+ * A page saved as a draft in the dashboard (is_draft) comes back as
+ * { data: null, draft: true }: its content never reaches the website and the
+ * page is a 404.
+ *
  * @param {string} slug  'privacy-policy' | 'terms-conditions'
- * @returns {Promise<{data: {title, description, content, updated_at, created_at, page_seo}|null, error: string|null}>}
+ * @returns {Promise<{data: {title, description, content, updated_at, created_at, page_seo}|null, draft: boolean, error: string|null}>}
  */
 export const getCompanyPage = cache(async (slug) => {
   try {
     const { data, error } = await supabase
       .from('company_page')
       .select(
-        `title, description, content, updated_at, created_at, page_seo:page_seo!company_page_page_seo_id_fkey(${PAGE_SEO_SELECT})`
+        `is_draft, title, description, content, updated_at, created_at, page_seo:page_seo!company_page_page_seo_id_fkey(${PAGE_SEO_SELECT})`
       )
       .eq('slug', slug)
       .order('created_at', { ascending: true })
@@ -30,11 +34,12 @@ export const getCompanyPage = cache(async (slug) => {
       .maybeSingle();
 
     if (error) throw error;
+    if (data?.is_draft) return { data: null, draft: true, error: null };
     if (data?.page_seo) sortPageSeo(data.page_seo);
 
-    return { data: data ?? null, error: null };
+    return { data: data ?? null, draft: false, error: null };
   } catch (error) {
     console.error(`[Company Page Service] Error fetching company page "${slug}":`, error);
-    return { data: null, error: error.message };
+    return { data: null, draft: false, error: error.message };
   }
 });

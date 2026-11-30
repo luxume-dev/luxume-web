@@ -48,13 +48,13 @@ export default function HeroSection({
         <div className="max-w-2xl">
           {/* Main Heading */}
           {heading && (
-            <h1
+            <h2
               className={`aloevera-regular text-white leading-snug whitespace-pre-line drop-shadow-lg text-3xl sm:text-4xl md:text-5xl lg:text-6xl mt-50 ${
                 text ? 'mb-4 sm:mb-5' : 'mb-6 sm:mb-8 md:mb-10'
               }`}
             >
               {parseHtml(heading)}
-            </h1>
+            </h2>
           )}
 
           {text && (
