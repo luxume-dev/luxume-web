@@ -41,6 +41,7 @@ export default async function ContactPage() {
           description={data?.description?.trim()}
           info={data?.info}
           formFields={data?.form_fields}
+          mapEmbed={data?.map_embed}
         />
         <BottomContent html={seo?.bottom_content} />
         <FaqSection faqs={faqs} />

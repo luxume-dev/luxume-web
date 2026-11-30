@@ -13,7 +13,8 @@ const contentSecurityPolicy = [
   "img-src 'self' data: blob: https://*.supabase.co https://images.unsplash.com https://i.ytimg.com https://*.googletagmanager.com https://*.google-analytics.com",
   "font-src 'self' data:",
   "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com",
-  "frame-src https://www.youtube.com https://www.youtube-nocookie.com https://www.googletagmanager.com",
+  // google.com / maps.google.com: the Contact page map (contact_page.map_embed)
+  "frame-src https://www.youtube.com https://www.youtube-nocookie.com https://www.googletagmanager.com https://www.google.com https://maps.google.com",
   "media-src 'self' https://*.supabase.co",
   "object-src 'none'",
   "base-uri 'self'",

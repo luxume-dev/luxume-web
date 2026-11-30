@@ -131,8 +131,12 @@ function InfoValue({ type, title }) {
   }
 }
 
-export default function ContactSection({ title, description, info, formFields }) {
+export default function ContactSection({ title, description, info, formFields, mapEmbed }) {
   const infoItems = normalizeInfo(info);
+  // The map left of the form (contact_page.map_embed); only Google Maps embed URLs can be framed
+  const mapUrl = text(mapEmbed);
+  const showMap = /^https:\/\//i.test(mapUrl) && isMapEmbed(mapUrl);
+  const hasLeft = infoItems.length > 0 || showMap;
   const formText = isRecord(formFields) ? formFields : {};
   const fieldText = isRecord(formText.fields) ? formText.fields : {};
   const formHeading = text(formText.heading);
@@ -160,6 +164,7 @@ export default function ContactSection({ title, description, info, formFields })
   const subtitleRef = useRef(null);
   const cardRefs = useRef([]);
   const iconRefs = useRef([]);
+  const mapRef = useRef(null);
   const formContainerRef = useRef(null);
   const formFieldRefs = useRef([]);
   const buttonRef = useRef(null);
@@ -234,6 +239,22 @@ export default function ContactSection({ title, description, info, formFields })
           }
         );
       });
+
+      // ── Map — fade up after the cards ──
+      if (mapRef.current) gsap.fromTo(mapRef.current,
+        { opacity: 0, y: 40 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.8,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: mapRef.current,
+            start: 'top 90%',
+            toggleActions: 'play none none none',
+          },
+        }
+      );
 
       // ── Icon circles — scale pop with bounce ──
       iconRefs.current.forEach((icon, index) => {
@@ -410,25 +431,42 @@ export default function ContactSection({ title, description, info, formFields })
         )}
 
         <div className={`flex flex-col lg:flex-row gap-8 lg:gap-12 ${title || description ? '' : 'mt-10'}`}>
-          {/* Left - Contact Info Cards */}
-          {infoItems.length > 0 && (
-            <div className="w-full lg:w-2/5 space-y-4">
+          {/* Left - Map (small, first) and Contact Info Cards */}
+          {hasLeft && (
+            <div className="w-full lg:w-2/5 space-y-3">
+              {showMap && (
+                <div
+                  ref={mapRef}
+                  className="h-52 sm:h-56 rounded-xl overflow-hidden border border-gray-200 hover:shadow-lg transition-shadow duration-300"
+                  style={{ opacity: 0 }}
+                >
+                  <iframe
+                    src={mapUrl}
+                    title="Location map"
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    allowFullScreen
+                    className="w-full h-full border-0 block"
+                  />
+                </div>
+              )}
+
               {infoItems.map((item, index) => (
                 <div
                   key={index}
                   ref={(el) => (cardRefs.current[index] = el)}
-                  className="border border-gray-200 rounded-xl p-5 hover:shadow-lg hover:border-[#C83C64]/30 transition-all duration-300 cursor-default"
+                  className="border border-gray-200 rounded-xl p-4 hover:shadow-lg hover:border-[#C83C64]/30 transition-all duration-300 cursor-default"
                   style={{ opacity: 0 }}
                 >
-                  <div className="flex gap-4">
+                  <div className="flex gap-3">
                     <div
                       ref={(el) => (iconRefs.current[index] = el)}
-                      className="w-12 h-12 flex items-center justify-center flex-shrink-0 rounded-[10px]"
+                      className="w-9 h-9 flex items-center justify-center flex-shrink-0 rounded-lg"
                       style={{ backgroundColor: '#0F172B' }}
                     >
                       <svg
-                        width="24"
-                        height="24"
+                        width="18"
+                        height="18"
                         viewBox="0 0 24 24"
                         fill="none"
                         stroke="white"
@@ -442,7 +480,7 @@ export default function ContactSection({ title, description, info, formFields })
                       </svg>
                     </div>
                     <div className="min-w-0 flex-1">
-                      {item.label && <h3 className="font-lato font-semibold text-gray-800 mb-2">{item.label}</h3>}
+                      {item.label && <h3 className="font-lato font-semibold text-gray-800 text-sm mb-1">{item.label}</h3>}
                       <div className="text-gray-600 text-sm leading-relaxed">
                         <InfoValue type={item.type} title={item.title} />
                       </div>
@@ -456,7 +494,7 @@ export default function ContactSection({ title, description, info, formFields })
           {/* Right - Contact Form */}
           <div
             ref={formContainerRef}
-            className={`w-full ${infoItems.length > 0 ? 'lg:w-3/5' : 'max-w-3xl mx-auto'} border rounded-xl px-5 py-8 sm:px-8 sm:py-10 md:px-14 md:py-14 border-gray-200 hover:shadow-xl transition-shadow duration-500`}
+            className={`w-full ${hasLeft ? 'lg:w-3/5' : 'max-w-3xl mx-auto'} border rounded-xl px-5 py-8 sm:px-8 sm:py-10 md:px-14 md:py-14 border-gray-200 hover:shadow-xl transition-shadow duration-500`}
             style={{ opacity: 0 }}
           >
             {formHeading && (

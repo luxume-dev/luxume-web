@@ -7,14 +7,16 @@ import { supabase } from '@/lib/supabase';
  *
  * info (jsonb):        [{ type, label, title }]  type: address | phone | whatsapp | email | location | hours | text
  * form_fields (jsonb): { heading, submit_label, note, fields: { full_name: { label, placeholder }, ... } }
+ * map_embed (text):    Google Maps embed URL shown left of the form, or null
  *
- * @returns {Promise<{data: {title, description, info, form_fields}|null, error: string|null}>}
+ * @returns {Promise<{data: {title, description, info, form_fields, map_embed}|null, error: string|null}>}
  */
 export async function getContactPageContent() {
   try {
+    // '*' so the page still loads its content if the map_embed column has not been added yet
     const { data, error } = await supabase
       .from('contact_page')
-      .select('title, description, info, form_fields')
+      .select('*')
       .order('created_at', { ascending: true })
       .limit(1)
       .maybeSingle();
