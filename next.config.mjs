@@ -47,6 +47,11 @@ const nextConfig = {
   allowedDevOrigins: ['192.168.1.60', '192.168.1.*'],
   reactCompiler: true,
   images: {
+    // Serve originals instead of going through Vercel's image optimizer: the
+    // project's optimization quota ran out and /_next/image started returning
+    // 402 (OPTIMIZED_IMAGE_REQUEST_PAYMENT_REQUIRED), blanking uncached images.
+    // Uploads are mostly WebP already; compress large JPG/PNGs before upload.
+    unoptimized: true,
     dangerouslyAllowLocalIP: true,
     remotePatterns: [
       {
