@@ -8,7 +8,7 @@ export default function ProductCard({ product, priority = false }) {
   const [isImgLoaded, setIsImgLoaded] = useState(false);
 
   return (
-    <Link href={`/products/${product.slug}`} className="block h-full">
+    <Link href={`/brands/${product.slug}`} className="block h-full">
     <div className="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group flex flex-col h-full border border-gray-100 cursor-pointer">
       {/* Image Container */}
       <div className="relative h-80 w-full overflow-hidden bg-gray-100">

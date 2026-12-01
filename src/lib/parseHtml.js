@@ -1,4 +1,5 @@
 import { createElement, Fragment } from 'react';
+import { normalizeSiteHref } from '@/lib/siteSettings';
 
 /**
  * Render a small, safe subset of HTML from dashboard text as React nodes.
@@ -244,8 +245,8 @@ const RICH_CONFIG = {
     if (tag === 'a') {
       const href = safeHref(attrs.href);
       if (!href) return false;
-      props.href = href;
-      if (/^https?:/i.test(href)) {
+      props.href = normalizeSiteHref(href);
+      if (/^https?:/i.test(props.href)) {
         props.target = '_blank';
         props.rel = 'noopener noreferrer';
       }

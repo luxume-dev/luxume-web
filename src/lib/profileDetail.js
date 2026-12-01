@@ -1,5 +1,5 @@
 /**
- * Profile detail page content (/products/<brand>/<profile>), from the `profiles`
+ * Profile detail page content (/brands/<brand>/<profile>), from the `profiles`
  * row. Edited in the dashboard under Products -> Edit Product
  * (sql/2026-11-11_profile_detail.sql). Only saved content is used: empty
  * fields and lists hide their element or section. The long-form bottom content

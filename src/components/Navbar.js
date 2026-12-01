@@ -8,7 +8,7 @@ import { useProducts } from '@/hooks/useProducts';
 import { useCareers } from '@/hooks/useCareers';
 import { useGeneralSettings } from '@/hooks/useGeneralSettings';
 import SiteLink from '@/components/SiteLink';
-import { isActivePath, resolveLinks } from '@/lib/siteSettings';
+import { isActivePath, normalizeSiteHref, resolveLinks } from '@/lib/siteSettings';
 
 const ChevronDown = ({ className }) => (
   <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -36,17 +36,19 @@ export default function Navbar() {
     .map((item) => {
       const dropdown = item.dropdown && item.dropdown !== 'none' ? item.dropdown : null;
       const loading =
-        (dropdown === 'products' && isProductsLoading) || (dropdown === 'careers' && isCareersLoading);
+        ((dropdown === 'products' || dropdown === 'brands') && isProductsLoading) || (dropdown === 'careers' && isCareersLoading);
       const children = dropdown ? resolveLinks(dropdown, item.children, { products, careers }) : [];
       const hasDropdown = !!dropdown && (loading || children.length > 0);
-      return { ...item, href: item.href || '', hasDropdown, loading, children };
+      return { ...item, href: normalizeSiteHref(item.href || ''), hasDropdown, loading, children };
     })
     .filter((item) => item.hasDropdown || item.href);
 
-  const cta = header.cta && header.cta.label && header.cta.href ? header.cta : null;
+  const cta = header.cta && header.cta.label && header.cta.href
+    ? { ...header.cta, href: normalizeSiteHref(header.cta.href) }
+    : null;
 
   // Force white background on contact page and others
-  const forceWhiteBg = pathname === '/contact' || pathname.startsWith('/careers') || pathname === '/privacy-policy' || pathname === '/terms-conditions' || pathname === '/projects' || pathname.startsWith('/products/');
+  const forceWhiteBg = pathname === '/contact' || pathname.startsWith('/careers') || pathname === '/privacy-policy' || pathname === '/terms-conditions' || pathname === '/projects' || pathname.startsWith('/brands/');
   const showWhiteBg = forceWhiteBg || isScrolled || isMenuOpen;
   const useDarkContent = showWhiteBg;
   const logoSrc = useDarkContent ? header.logo : header.logo_light;

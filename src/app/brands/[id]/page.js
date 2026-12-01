@@ -31,12 +31,12 @@ export async function generateMetadata({ params }) {
 
   return {
     ...(brand ? { title: brand.title } : {}),
-    ...buildSeoMetadata(seo, { path: `/products/${slug}` }),
-    alternates: { canonical: `/products/${slug}` },
+    ...buildSeoMetadata(seo, { path: `/brands/${slug}` }),
+    alternates: { canonical: `/brands/${slug}` },
   };
 }
 
-export default async function ProductDetailPage({ params }) {
+export default async function BrandDetailPage({ params }) {
   const { id: slug } = await params;
 
   // Serve a real 404 for records that do not exist, instead of a 200
@@ -78,8 +78,8 @@ export default async function ProductDetailPage({ params }) {
   const product = productSchema(brand, { description: seo?.meta_description });
   const breadcrumbs = breadcrumbSchema([
     { name: 'Home', path: '' },
-    { name: 'Products', path: '/products' },
-    { name: brand?.title ?? 'Product', path: `/products/${slug}` },
+    { name: 'Brands', path: '/brands' },
+    { name: brand?.title ?? 'Brand', path: `/brands/${slug}` },
   ]);
 
   const faqs = visibleFaqs(seo);

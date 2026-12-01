@@ -8,6 +8,7 @@ import CoatedSteelSection from '@/components/CoatedSteelSection';
 import { useProduct } from '@/hooks/useProducts';
 import { slugify } from '@/lib/text';
 import DownloadsAndResources from '@/components/DownloadsAndResources';
+import { normalizeSiteHref } from '@/lib/siteSettings';
 import * as LucideIcons from 'lucide-react';
 
 export default function ProductDetailClient({ coatedSteel, defaultCta, defaultDownloads }) {
@@ -67,8 +68,8 @@ export default function ProductDetailClient({ coatedSteel, defaultCta, defaultDo
     return (
       <main className="bg-white min-h-screen flex items-center justify-center">
         <div className="text-center">
-          <h2 className="font-aloevera text-2xl font-bold mb-2" style={{ color: '#1a1b4b' }}>Product Not Found</h2>
-          <p className="font-lato text-gray-600">{error?.message || 'The product you are looking for does not exist.'}</p>
+          <h2 className="font-aloevera text-2xl font-bold mb-2" style={{ color: '#1a1b4b' }}>Brand Not Found</h2>
+          <p className="font-lato text-gray-600">{error?.message || 'The brand you are looking for does not exist.'}</p>
         </div>
       </main>
     );
@@ -103,7 +104,7 @@ export default function ProductDetailClient({ coatedSteel, defaultCta, defaultDo
   const ctaDescription = cta.description;
   const ctaImage = cta.image;
   const ctaButtonLabel = cta.buttonLabel;
-  const ctaButtonLink = cta.buttonLink;
+  const ctaButtonLink = normalizeSiteHref(cta.buttonLink);
   const profileButtonLabel = brand.profile_button_label?.trim();
 
   // Downloads & Resources: each empty field falls back to the Products page default;
@@ -146,7 +147,7 @@ export default function ProductDetailClient({ coatedSteel, defaultCta, defaultDo
         <div className="max-w-7xl mx-auto">
           {/* Breadcrumb */}
           <p className="font-lato text-gray-500 text-sm mb-3 tracking-wide uppercase">
-            <Link href="/products" className="hover:text-[#C83C64] transition-colors">Products</Link> &nbsp;/&nbsp; <span className="text-gray-900 font-semibold">{title}</span>
+            <Link href="/brands" className="hover:text-[#C83C64] transition-colors">Brands</Link> &nbsp;/&nbsp; <span className="text-gray-900 font-semibold">{title}</span>
           </p>
           <h1 className="font-aloevera text-4xl md:text-5xl lg:text-6xl font-bold leading-tight" style={{ color: '#1a1b4b' }}>
             {title}
@@ -370,7 +371,7 @@ export default function ProductDetailClient({ coatedSteel, defaultCta, defaultDo
                     </p>
                     {profileButtonLabel && (
                     <Link
-                      href={`/products/${slug}/${slugify(profile.title)}`}
+                      href={`/brands/${slug}/${slugify(profile.title)}`}
                       className="block text-center w-full py-3 rounded-xl text-white font-lato font-semibold text-sm transition-all duration-300 hover:opacity-90 hover:shadow-md mt-auto"
                       style={{ backgroundColor: '#0F172B' }}
                     >

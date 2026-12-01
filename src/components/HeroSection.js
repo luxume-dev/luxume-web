@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import { useAltLookup } from '@/providers/AltTextProvider';
 import { parseHtml } from '@/lib/parseHtml';
+import { normalizeSiteHref } from '@/lib/siteSettings';
 
 // All content comes from the dashboard (home_page hero fields, page_seo body_text).
 // There are no static fallbacks: an empty field hides its element.
@@ -15,7 +16,8 @@ export default function HeroSection({
   buttonLink = '',
 }) {
   const getAlt = useAltLookup();
-  const isExternal = /^https?:\/\//i.test(buttonLink);
+  const resolvedLink = normalizeSiteHref(buttonLink);
+  const isExternal = /^https?:\/\//i.test(resolvedLink);
 
   return (
     <section className="fixed top-0 left-0 right-0 z-0 h-screen flex items-center">
@@ -64,9 +66,9 @@ export default function HeroSection({
           )}
 
           {/* CTA Button: needs both a label and a link */}
-          {buttonLabel && buttonLink && (
+          {buttonLabel && resolvedLink && (
             <a
-              href={buttonLink}
+              href={resolvedLink}
               {...(isExternal && { target: '_blank', rel: 'noopener noreferrer' })}
               className="group inline-flex items-center gap-3 text-white font-medium rounded-lg transition-all duration-300 shadow-lg hover:shadow-2xl w-full sm:w-auto px-8 sm:px-10 py-3.5 sm:py-4 text-sm sm:text-base"
               style={{

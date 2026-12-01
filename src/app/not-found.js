@@ -381,10 +381,10 @@ export default function NotFound() {
             Back to home
           </Link>
           <Link
-            href="/products"
+            href="/brands"
             className="aloevera-medium rounded-full border border-white/25 px-8 py-3.5 text-sm text-white transition hover:-translate-y-0.5 hover:border-white/60 hover:bg-white/5"
           >
-            Explore products
+            Explore brands
           </Link>
         </div>
       </div>

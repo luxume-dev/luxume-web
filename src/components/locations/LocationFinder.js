@@ -5,8 +5,8 @@ import { useRouter } from 'next/navigation';
 import { MapPin, Package, ArrowRight } from 'lucide-react';
 
 /**
- * Pick a location (and optionally a product sold there) and jump to
- * /[location] (e.g. /ernakulam), or straight to /products/[product] when one is chosen.
+ * Pick a location (and optionally a brand sold there) and jump to
+ * /[location] (e.g. /ernakulam), or straight to /brands/[brand] when one is chosen.
  *
  * `locations` is [{ slug, name, products: [{ slug, title }] }].
  */
@@ -23,7 +23,7 @@ export default function LocationFinder({ locations, defaultLocation = '' }) {
   const go = (e) => {
     e.preventDefault();
     if (!location) return;
-    router.push(product ? `/products/${product}` : `/${location}`);
+    router.push(product ? `/brands/${product}` : `/${location}`);
   };
 
   const selectClass =
@@ -63,7 +63,7 @@ export default function LocationFinder({ locations, defaultLocation = '' }) {
           disabled={!location}
           className={selectClass}
         >
-          <option value="">All products</option>
+          <option value="">All brands</option>
           {products.map((p) => (
             <option key={p.slug} value={p.slug}>
               {p.title}

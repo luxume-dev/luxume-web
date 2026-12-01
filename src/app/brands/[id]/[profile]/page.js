@@ -13,7 +13,7 @@ import ProfileDetailClient from '@/components/products/ProfileDetailClient';
 export const revalidate = 10;
 
 /**
- * /products/[brand slug]/[profile slug]
+ * /brands/[brand slug]/[profile slug]
  * Profiles have no slug column, so the slug is derived from the profile title.
  * Page content comes from the profile row (see lib/profileDetail.js); SEO, FAQs
  * and the bottom content (page_seo.bottom_content, rich-text HTML) from its page_seo row.
@@ -34,7 +34,7 @@ export async function generateMetadata({ params }) {
   if (!found) return {};
 
   const { brand, profile } = found;
-  const path = `/products/${brandSlug}/${profileSlug}`;
+  const path = `/brands/${brandSlug}/${profileSlug}`;
   const seo = await getProfileSeoCached(profile.id);
   const seoMetadata = buildSeoMetadata(seo, { path });
   const fallbackDescription = summarise(profile.description);
@@ -67,9 +67,9 @@ export default async function BrandProfilePage({ params }) {
 
   const breadcrumbs = breadcrumbSchema([
     { name: 'Home', path: '' },
-    { name: 'Products', path: '/products' },
-    { name: brand.title, path: `/products/${brandSlug}` },
-    { name: profile.title, path: `/products/${brandSlug}/${profileSlug}` },
+    { name: 'Brands', path: '/brands' },
+    { name: brand.title, path: `/brands/${brandSlug}` },
+    { name: profile.title, path: `/brands/${brandSlug}/${profileSlug}` },
   ]);
 
   return (
@@ -82,7 +82,7 @@ export default async function BrandProfilePage({ params }) {
       <ProfileDetailClient
         profile={profileDetailContent(profile)}
         brand={brand.title}
-        brandHref={`/products/${brandSlug}`}
+        brandHref={`/brands/${brandSlug}`}
       >
         <BottomContent html={seo?.bottom_content} />
         {faqs.length > 0 && <FaqSection faqs={faqs} />}

@@ -6,6 +6,7 @@ import AltTextProvider from '@/providers/AltTextProvider';
 import { getAssurancePageContent } from '@/services/supabase';
 import { getAssurancePageSeoCached } from '@/lib/pageSeo.server';
 import { buildAltMap, buildSeoMetadata, faqPageSchema, jsonLd, normaliseImageSrc, visibleFaqs } from '@/lib/pageSeo';
+import { normalizeSiteHref } from '@/lib/siteSettings';
 import { parseRichHtml } from '@/lib/parseHtml';
 
 export const revalidate = 10;
@@ -58,7 +59,7 @@ function pageContent(data) {
       title: text(cta.title),
       description: text(cta.description),
       button_label: text(cta.button_label),
-      button_link: text(cta.button_link),
+      button_link: normalizeSiteHref(text(cta.button_link)),
     },
   };
 }

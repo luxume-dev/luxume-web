@@ -1,3 +1,5 @@
+import { normalizeSiteHref } from '@/lib/siteSettings';
+
 // The button columns are text columns holding JSON arrays that line up by index.
 // Also accepts an already-parsed array or a plain string.
 function parseList(value) {
@@ -68,7 +70,7 @@ export default function DownloadsAndResources({
         buttons = Array.from({ length: count }, (_, i) => ({
             label: (labels[i] ?? '').trim(),
             media: (media[i] ?? '').trim(),
-            link: (links[i] ?? '').trim(),
+            link: normalizeSiteHref((links[i] ?? '').trim()),
         }))
             // A button needs text to show and somewhere to go
             .filter((b) => b.label && (b.media || b.link));
@@ -76,7 +78,7 @@ export default function DownloadsAndResources({
         const brochure = brochureUrl?.trim();
         const brochureText = brochureLabel?.trim();
         const links = (Array.isArray(linkButtons) ? linkButtons : [])
-            .map((b) => ({ label: String(b?.label ?? '').trim(), media: '', link: String(b?.link ?? '').trim() }))
+            .map((b) => ({ label: String(b?.label ?? '').trim(), media: '', link: normalizeSiteHref(String(b?.link ?? '').trim()) }))
             .filter((b) => b.label && b.link);
         buttons = [
             ...(brochure && brochureText ? [{ label: brochureText, media: brochure, link: '' }] : []),

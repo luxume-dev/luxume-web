@@ -1,4 +1,5 @@
 import { DEFAULT_OG_IMAGE, SITE_URL } from '@/lib/site';
+import { normalizeSiteHref } from '@/lib/siteSettings';
 import { toSitePaths } from '@/lib/storageUrl';
 
 /**
@@ -38,7 +39,7 @@ export function buildSeoMetadata(seo, { path = '/' } = {}) {
       ...(ogTitle ? { title: ogTitle } : {}),
       ...(ogDescription ? { description: ogDescription } : {}),
       type: 'website',
-      url: clean(seo.og_url) || path,
+      url: normalizeSiteHref(clean(seo.og_url)) || path,
       images: [ogImage],
     },
     twitter: {

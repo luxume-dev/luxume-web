@@ -9,6 +9,7 @@ import AltTextProvider from '@/providers/AltTextProvider';
 import { breadcrumbSchema, collectionPageSchema } from '@/lib/schema';
 import { buildAltMap, faqPageSchema, jsonLd, visibleFaqs } from '@/lib/pageSeo';
 import { iconSrc } from '@/lib/cmsList';
+import { normalizeSiteHref } from '@/lib/siteSettings';
 import { summarise } from '@/lib/text';
 
 /* ─── Helpers shared with the route files ─── */
@@ -50,17 +51,18 @@ const SOLID_BUTTON =
 
 /** Banner button from the dashboard: "#quote" opens the quote form, other links navigate. */
 function BannerButton({ button, solid, productName }) {
-  if (button.link.toLowerCase() === '#quote') {
+  const link = normalizeSiteHref(button.link);
+  if (link.toLowerCase() === '#quote') {
     return (
       <LocationQuoteButton productName={productName} label={button.label} variant={solid ? 'solid' : 'outline'} />
     );
   }
   const className = solid ? SOLID_BUTTON : OUTLINE_BUTTON;
-  if (button.link.startsWith('#') || /^(https?:|mailto:|tel:)/i.test(button.link)) {
-    const external = /^https?:/i.test(button.link);
+  if (link.startsWith('#') || /^(https?:|mailto:|tel:)/i.test(link)) {
+    const external = /^https?:/i.test(link);
     return (
       <a
-        href={button.link}
+        href={link}
         className={className}
         {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
       >
@@ -69,7 +71,7 @@ function BannerButton({ button, solid, productName }) {
     );
   }
   return (
-    <Link href={button.link} className={className}>
+    <Link href={link} className={className}>
       {button.label}
     </Link>
   );
@@ -373,7 +375,7 @@ export default function ProductCategoryDetail({
                   )}
                   {category.relatedLabel && category.relatedLink && (
                     <Link
-                      href={category.relatedLink}
+                      href={normalizeSiteHref(category.relatedLink)}
                       className="font-lato font-semibold text-[#C83C64] flex items-center gap-2 hover:underline"
                     >
                       {category.relatedLabel} <ArrowRight size={16} />

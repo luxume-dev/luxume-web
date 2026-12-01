@@ -17,8 +17,8 @@ export const revalidate = 10;
 // SEO is managed from the dashboard (product_page -> page_seo)
 export async function generateMetadata() {
   return {
-    ...buildSeoMetadata(await getProductPageSeoCached(), { path: '/products' }),
-    alternates: { canonical: '/products' },
+    ...buildSeoMetadata(await getProductPageSeoCached(), { path: '/brands' }),
+    alternates: { canonical: '/brands' },
   };
 }
 
@@ -31,15 +31,15 @@ async function getBrands() {
   }
 }
 
-export default async function ProductsPage() {
+export default async function BrandsPage() {
   // None of these throw: a failure renders the page without the dashboard content / SEO extras
   const [{ data }, seo, brands] = await Promise.all([getProductPageContent(), getProductPageSeoCached(), getBrands()]);
 
   const itemList = itemListSchema({
-    name: seo?.meta_title?.trim() || data?.title?.trim() || 'Products',
+    name: seo?.meta_title?.trim() || data?.title?.trim() || 'Brands',
     description: seo?.meta_description?.trim() || summarise(data?.product_description),
-    path: '/products',
-    items: brands.filter((b) => b.slug).map((b) => ({ name: b.title, path: `/products/${b.slug}` })),
+    path: '/brands',
+    items: brands.filter((b) => b.slug).map((b) => ({ name: b.title, path: `/brands/${b.slug}` })),
   });
 
   const faqs = visibleFaqs(seo);
@@ -66,7 +66,7 @@ export default async function ProductsPage() {
           description={data?.product_description?.trim()}
         />
         <ProductStats cards={data?.count_card} />
-        {/* Product cards come from the brands table */}
+        {/* Brand cards come from the brands table */}
         <ProductGrid />
         <BottomContent html={seo?.bottom_content} />
         <FaqSection faqs={faqs} />

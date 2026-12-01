@@ -32,7 +32,7 @@ export default function ProfileDetailClient({ profile, brand, brandHref, childre
         <div className={`max-w-7xl mx-auto grid grid-cols-1 gap-10 items-center ${profile.image ? 'lg:grid-cols-2' : ''}`}>
           <div>
             <p className="font-lato text-gray-500 text-sm mb-3 tracking-wide uppercase">
-              <Link href="/products" className="hover:text-[#C83C64] transition-colors">Products</Link>
+              <Link href="/brands" className="hover:text-[#C83C64] transition-colors">Brands</Link>
               &nbsp;/&nbsp;
               <Link href={brandHref} className="hover:text-[#C83C64] transition-colors">{brand}</Link>
               &nbsp;/&nbsp;

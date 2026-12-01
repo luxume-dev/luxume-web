@@ -10,7 +10,7 @@ export const revalidate = 10;
 const STATIC_ROUTES = [
   { path: '', changeFrequency: 'weekly', priority: 1.0 },
   { path: '/about', changeFrequency: 'monthly', priority: 0.8 },
-  { path: '/products', changeFrequency: 'weekly', priority: 0.9 },
+  { path: '/brands', changeFrequency: 'weekly', priority: 0.9 },
   // { path: '/locations', changeFrequency: 'monthly', priority: 0.7 }, // TEMP (review): noindex
   { path: '/projects', changeFrequency: 'weekly', priority: 0.8 },
   { path: '/blog', changeFrequency: 'weekly', priority: 0.7 },
@@ -41,7 +41,7 @@ async function getDynamicEntries() {
     ...rowsOf(brands)
       .filter((row) => row.slug)
       .map((row) => ({
-        url: `${SITE_URL}/products/${row.slug}`,
+        url: `${SITE_URL}/brands/${row.slug}`,
         lastModified: row.created_at ? new Date(row.created_at) : new Date(),
         changeFrequency: 'monthly',
         priority: 0.8,

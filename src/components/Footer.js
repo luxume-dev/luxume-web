@@ -22,6 +22,7 @@ import { useCareers } from '@/hooks/useCareers';
 import { useGeneralSettings } from '@/hooks/useGeneralSettings';
 import SiteLink from '@/components/SiteLink';
 import {
+  normalizeSiteHref,
   opensNewTab,
   resolveLinks,
   socialHref,
@@ -72,7 +73,7 @@ export default function Footer() {
     .filter(Boolean)
     .map((col) => ({
       ...col,
-      loading: (col.source === 'products' && productsLoading) || (col.source === 'careers' && careersLoading),
+      loading: ((col.source === 'products' || col.source === 'brands') && productsLoading) || (col.source === 'careers' && careersLoading),
       links: resolveLinks(col.source, col.links, { products, careers }),
     }))
     .filter((col) => col.loading || col.links.length > 0 || col.title);
@@ -120,7 +121,7 @@ export default function Footer() {
             {cta.button_label && cta.button_href && (
               <div className="flex-shrink-0">
                 <SiteLink
-                  href={cta.button_href}
+                  href={normalizeSiteHref(cta.button_href)}
                   className="group relative inline-flex items-center justify-center px-8 py-4 font-medium text-white transition-all duration-300 overflow-hidden rounded-full shadow-lg hover:shadow-[0_0_20px_rgba(200,60,100,0.4)]"
                   style={{ backgroundColor: '#C83C64' }}
                 >

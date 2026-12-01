@@ -62,7 +62,7 @@ export default function ProductGrid() {
     return (
       <section className="pt-8 pb-16 md:pt-12 md:pb-24 px-4 bg-white">
         <div className="max-w-7xl mx-auto text-center text-gray-500">
-          <p>No products available at the moment.</p>
+          <p>No brands available at the moment.</p>
         </div>
       </section>
     );

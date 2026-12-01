@@ -80,7 +80,7 @@ export const websiteSchema = {
 const ORG_REF = { '@id': `${SITE_URL}/#organization` };
 
 /**
- * Product schema for a brand detail page (/products/<slug>).
+ * Product schema for a brand detail page (/brands/<slug>).
  *
  * sku / mpn come from the brand's Basic Info in the dashboard and are left out
  * when empty. The description falls back to the page's meta description.
@@ -108,7 +108,7 @@ export function productSchema(brand, { description: fallbackDescription } = {}) 
     ...(mpn ? { mpn } : {}),
     manufacturer: ORG_REF,
     category: 'Colour-Coated Steel Roofing Sheets',
-    url: `${SITE_URL}/products/${brand.slug}`,
+    url: `${SITE_URL}/brands/${brand.slug}`,
   };
 }
 
@@ -137,7 +137,7 @@ export function collectionPageSchema({ name, description, path, image } = {}) {
 }
 
 /**
- * ItemList schema for a listing page (/products, /product-category).
+ * ItemList schema for a listing page (/brands, /product-category).
  *
  * @param {object} list
  * @param {string} list.name
