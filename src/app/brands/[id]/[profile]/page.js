@@ -21,7 +21,11 @@ export const revalidate = 10;
 async function getBrandProfile(brandSlug, profileSlug) {
   try {
     const brand = await productQuery(brandSlug).queryFn();
-    const profile = (brand?.profiles || []).find((p) => slugify(p.title) === profileSlug);
+    // Products with the dashboard's Detail Page switch off have no page (404);
+    // their brand page card opens the quote popup instead
+    const profile = (brand?.profiles || []).find(
+      (p) => slugify(p.title) === profileSlug && p.is_detail_page !== false
+    );
     return profile ? { brand, profile } : null;
   } catch {
     return null;

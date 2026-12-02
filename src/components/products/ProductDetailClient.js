@@ -8,6 +8,7 @@ import CoatedSteelSection from '@/components/CoatedSteelSection';
 import { useProduct } from '@/hooks/useProducts';
 import { slugify } from '@/lib/text';
 import DownloadsAndResources from '@/components/DownloadsAndResources';
+import RequestQuoteModal from '@/components/RequestQuoteModal';
 import { normalizeSiteHref } from '@/lib/siteSettings';
 import * as LucideIcons from 'lucide-react';
 
@@ -20,6 +21,8 @@ export default function ProductDetailClient({ coatedSteel, defaultCta, defaultDo
   // State to track the selected color index
   const [selectedColorIndex, setSelectedColorIndex] = useState(0);
   const [hoveredProfileIndex, setHoveredProfileIndex] = useState(null);
+  // Product whose "Request Quote" popup is open (products without a detail page)
+  const [quoteProfile, setQuoteProfile] = useState(null);
 
   // Ref for the house image — used for mobile scroll-to-image on color pick
   const houseImageRef = useRef(null);
@@ -369,13 +372,23 @@ export default function ProductDetailClient({ coatedSteel, defaultCta, defaultDo
                     <p className="font-lato text-gray-500 text-sm leading-relaxed mb-6 flex-1">
                       {profile.description}
                     </p>
-                    {profileButtonLabel && (
+                    {/* Detail page switched off in the dashboard: request a quote instead */}
+                    {profile.is_detail_page === false ? (
+                    <button
+                      type="button"
+                      onClick={() => setQuoteProfile(profile.title)}
+                      className="block text-center w-full py-3 rounded-xl text-white font-lato font-semibold text-sm transition-all duration-300 hover:opacity-90 hover:shadow-md mt-auto cursor-pointer"
+                      style={{ backgroundColor: '#0F172B' }}
+                    >
+                      Request Quote
+                    </button>
+                    ) : (
                     <Link
                       href={`/brands/${slug}/${slugify(profile.title)}`}
                       className="block text-center w-full py-3 rounded-xl text-white font-lato font-semibold text-sm transition-all duration-300 hover:opacity-90 hover:shadow-md mt-auto"
                       style={{ backgroundColor: '#0F172B' }}
                     >
-                      {profileButtonLabel}
+                      {profileButtonLabel || 'View Details'}
                     </Link>
                     )}
                   </div>
@@ -780,6 +793,14 @@ export default function ProductDetailClient({ coatedSteel, defaultCta, defaultDo
         brochureUrl={downloads.brochureUrl}
         brochureLabel={downloads.brochureLabel}
         linkButtons={downloads.buttons}
-      />    </main>
+      />
+
+      <RequestQuoteModal
+        isOpen={quoteProfile !== null}
+        onClose={() => setQuoteProfile(null)}
+        productName={title}
+        profileType={quoteProfile ?? undefined}
+      />
+    </main>
   );
 }
